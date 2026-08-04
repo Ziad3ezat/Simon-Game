@@ -1,0 +1,6 @@
+node_modules/
+.env
+npm_debug.log
+.vs_code/
+.DS_Store
+Thumbs.db
