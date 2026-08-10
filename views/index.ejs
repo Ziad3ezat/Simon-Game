@@ -9,6 +9,24 @@
 </head>
 
 <body>
+  <header class="top-bar">
+
+    <div id="auth-loading">
+      Checking account...
+    </div>
+
+    <div id="guest-actions" class="hidden">
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    </div>
+
+    <div id="user-info" class="hidden">
+      <span id="user-email"></span>
+      <span id="user-highest-level"></span>
+      <button id="logout-button">Logout</button>
+    </div>
+
+  </header>
   <h1 id="level-title">Press Any Key to Start</h1>
   <div class="container">
     <div lass="row">
@@ -37,6 +55,7 @@
   <script src="https://code.jquery.com/jquery-3.7.0.min.js"
     integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
   <script src="scripts/script.js"></script>
+  <script src="/scripts/auth.js"></script>
 
 </body>
 

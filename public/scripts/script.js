@@ -51,17 +51,56 @@ $(document).keypress(function (eve) {
 
 function checkAnswer(clicked) {
     if (clicked != gamePattern[seq]) {
-        $("body").toggleClass("game-over");
-        setTimeout(function () {
-            $("body").toggleClass("game-over");
-        }, 100);
-        location.reload();
+        gameover();
+
+        //location.reload();
     } else {
         seq++;
+        if (seq >= level) {
+            setTimeout(function () {
+                nextSquence();
+            }, 500);
+        }
     }
-    if (seq >= level) {
-        setTimeout(function () {
-            nextSquence();
-        }, 500);
+}
+
+function gameover() {
+    $("body").toggleClass("game-over");
+    setTimeout(function () {
+        $("body").toggleClass("game-over");
+    }, 100);
+    updateHighestLevel();
+    notyet = true;
+    gamePattern = [];
+    userClickPattern = [];
+    level = 0;
+    seq = 0;
+    i = 0;
+    $("#level-title").text(`Press Any Key to Start`);
+}
+
+async function updateHighestLevel() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        return;
     }
+
+    const response = await fetch("/api/score", {
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+        },
+
+        body: JSON.stringify({
+            level: level,
+        }),
+    });
+
+    const data = await response.json();
+    $("#user-highest-level").text(`Highest Level: ${data.highestLevel}`);
+
+    console.log(data);
 }

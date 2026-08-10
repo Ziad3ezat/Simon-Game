@@ -1,0 +1,14 @@
+[
+    {
+        "id": "bd848796-c1cb-44b4-9cd8-e5906b5637c6",
+        "email": "test1@gmail.com",
+        "password": "$2b$10$2M2fX01UPd/UDl14uAPPzucs5GQDk30nK/9Kz1qkMbnku1g/CpyLq",
+        "highestLevel": 15
+    },
+    {
+        "id": "1471b694-d2e0-41ab-8766-a87f5b576086",
+        "email": "test2@gmail.com",
+        "password": "$2b$10$2DytURHAwlcDakOuiE/fRecaDvJDR11KVRSYwU6YiP9/kSXj5KAeG",
+        "highestLevel": 0
+    }
+]
