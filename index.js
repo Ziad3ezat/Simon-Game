@@ -9,7 +9,7 @@ import swaggerUi from "swagger-ui-express";
 import swaggerSpec from "./config/swagger.js";
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 8080;
 // const data = fs.readFileSync("./data/users.json", "utf8");
 // const users = JSON.parse(data);
 app.use(express.static("public"));
